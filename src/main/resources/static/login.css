@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(139,120,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 100%, rgba(108,92,231,0.08) 0%, transparent 60%),
+    #08070f;
+  color: #e8e4ff;
+  min-height: 100vh;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(17,16,30,0.95);
+  border: 1px solid rgba(139,120,255,0.18);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 0 60px rgba(139,120,255,0.07), 0 20px 40px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,120,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.login-eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 13px;
+  color: #8b78ff;
+}
+
+.login-card h1 {
+  margin: 0 0 10px;
+  font-size: 40px;
+  font-weight: 800;
+  color: #e8e4ff;
+  line-height: 1.1;
+}
+
+.login-subtitle {
+  margin: 0 0 28px;
+  color: #7a6fa8;
+  font-size: 14px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(139,120,255,0.2);
+  background: rgba(22,20,42,0.9);
+  color: #e8e4ff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 180ms, box-shadow 180ms;
+}
+
+.login-form input::placeholder { color: #3a3460; }
+
+.login-form input:focus {
+  border-color: #8b78ff;
+  box-shadow: 0 0 0 3px rgba(139,120,255,0.15);
+}
+
+.login-form button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #8b78ff;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms, box-shadow 180ms;
+  letter-spacing: 0.4px;
+}
+
+.login-form button:hover {
+  background: #6c5ce7;
+  box-shadow: 0 0 20px rgba(139,120,255,0.3);
+}
+
+#mensagem,
+#mensagemCadastro,
+#mensagemVerificacao {
+  margin-top: 14px;
+  min-height: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #ff5472;
+}
+
+.login-link {
+  margin-top: 20px;
+  text-align: center;
+  color: #7a6fa8;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #8b78ff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 180ms;
+}
+
+.login-link a:hover {
+  color: #a99aff;
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .login-card { padding: 26px 20px; }
+  .login-card h1 { font-size: 32px; }
+}

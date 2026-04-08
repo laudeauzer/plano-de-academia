@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="page-bg"></div>
+
+<button class="btn-menu-toggle" id="btnMenuToggle" aria-label="Abrir menu">☰</button>
+<div class="side-overlay" id="sideOverlay"></div>
+
+<div class="container">
+  <div class="dashboard-shell">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="side-panel" id="sidePanel">
+
+      <div class="brand-box">
+        <span class="eyebrow">GYM PLANNER</span>
+        <div class="user-avatar" id="avatarUsuario">?</div>
+        <p class="user-name" id="nomeUsuario">CARREGANDO...</p>
+        <p class="user-email-label" id="emailUsuario"></p>
+      </div>
+
+      <div class="side-card">
+        <p class="side-label">Filtrar por divisão</p>
+        <div class="filtros" id="filtrosTreino">
+          <button class="filtro-btn active" data-tipo="TODOS">Todos</button>
+          <button class="filtro-btn" data-tipo="A">A</button>
+          <button class="filtro-btn" data-tipo="B">B</button>
+          <button class="filtro-btn" data-tipo="C">C</button>
+          <button class="filtro-btn" data-tipo="D">D</button>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <p class="side-label">Resumo</p>
+        <div class="resumo-grid">
+          <div class="mini-kpi"><span id="totalSeries">0</span><small>Séries</small></div>
+          <div class="mini-kpi"><span id="diasAtivos">0</span><small>Dias ativos</small></div>
+          <div class="mini-kpi"><span id="feitosHoje">0</span><small>Feitos hoje</small></div>
+          <div class="mini-kpi"><span id="sequenciaDias">0</span><small>Sequência 🔥</small></div>
+        </div>
+      </div>
+
+      <div class="side-card timer-card">
+        <p class="side-label">⏱ Timer de descanso</p>
+        <div class="timer-presets">
+          <button class="timer-preset-btn active" data-seconds="60">1min</button>
+          <button class="timer-preset-btn" data-seconds="90">1:30</button>
+          <button class="timer-preset-btn" data-seconds="120">2min</button>
+          <button class="timer-preset-btn" data-seconds="180">3min</button>
+        </div>
+        <div class="timer-display" id="timerDisplay">01:00</div>
+        <div class="timer-controls">
+          <button class="btn-timer-start" id="btnTimerStart">▶ Iniciar</button>
+          <button class="btn-timer-reset" id="btnTimerReset">↺ Reset</button>
+        </div>
+      </div>
+
+      <button class="btn-sair" id="btnSair">🚪 Sair</button>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main-panel">
+
+      <!-- Hero -->
+      <div class="hero-card">
+        <div>
+          <p class="eyebrow">Planejamento semanal</p>
+          <h2>Organize sua rotina de treino</h2>
+          <p class="hero-text">Cadastre séries manualmente ou peça para a IA montar uma divisão ideal para você.</p>
+        </div>
+        <div class="hero-badge">
+          <span>FOCO</span>
+          <strong>Consistência</strong>
+        </div>
+      </div>
+
+      <!-- IA -->
+      <div class="card ia-card destaque-ia">
+        <div class="ia-header">
+          <div class="ia-icon"><i data-lucide="bot" style="width:36px;height:36px;color:#8b78ff;"></i></i></div>
+          <div class="ia-header-text">
+            <h3>MONTE SEU TREINO COM IA</h3>
+            <p>Informe seu objetivo, nível e frequência semanal para receber uma sugestão pronta.</p>
+          </div>
+        </div>
+        <div class="ia-divider"></div>
+        <form id="iaForm" class="ia-form">
+          <div class="form-grid-4">
+            <div class="input-group">
+              <label>Objetivo</label>
+              <input type="text" id="iaObjetivo" placeholder="Ex: hipertrofia, emagrecimento...">
+            </div>
+            <div class="input-group">
+              <label>Nível</label>
+              <input type="text" id="iaNivel" placeholder="Ex: iniciante, intermediário...">
+            </div>
+            <div class="input-group">
+              <label>Dias por semana</label>
+              <input type="number" id="iaDias" placeholder="4" min="1" max="7">
+            </div>
+            <div class="input-group">
+              <label>Restrições</label>
+              <input type="text" id="iaRestricoes" placeholder="Ex: sem agachamento...">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Observações extras</label>
+            <textarea id="iaObs" rows="3" placeholder="Qualquer detalhe adicional..."></textarea>
+          </div>
+          <button type="submit" class="btn-ia-submit">
+            <i data-lucide="bot-message-square"></i>
+            Gerar treino com IA
+          </button>
+        </form>
+        <div id="resultadoIa" class="hidden" style="margin-top:16px"></div>
+      </div>
+
+      <!-- Nova Série -->
+      <div class="card form-card">
+        <div class="section-head">
+          <h3 id="tituloFormulario">Nova Série</h3>
+          <p>Monte seu treino manualmente com dia, divisão e exercícios.</p>
+        </div>
+        <form id="serieForm">
+          <div class="form-grid-3">
+            <div class="input-group">
+              <label>Nome do treino</label>
+              <input type="text" id="nomeTreino" placeholder="Ex: Treino A - Peito" required>
+            </div>
+            <div class="input-group">
+              <label>Dia da semana</label>
+              <select id="diaSemana" required>
+                <option value="">Selecione...</option>
+                <option>Segunda</option>
+                <option>Terça</option>
+                <option>Quarta</option>
+                <option>Quinta</option>
+                <option>Sexta</option>
+                <option>Sábado</option>
+                <option>Domingo</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Grupo muscular</label>
+              <input type="text" id="grupoMuscular" placeholder="Ex: Peito, Costas...">
+            </div>
+            <div class="input-group">
+              <label>Divisão (A/B/C...)</label>
+              <input type="text" id="tipoTreino" placeholder="Ex: A">
+            </div>
+            <div class="input-group" style="grid-column: span 2">
+              <label>Exercícios</label>
+              <textarea id="exercicios" rows="3" placeholder="Liste os exercícios..."></textarea>
+            </div>
+          </div>
+          <div class="input-group" style="margin-top:12px">
+            <label>Observação</label>
+            <textarea id="observacao" rows="2" placeholder="Notas, cargas, etc..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="btnSalvar">Salvar série</button>
+            <button type="button" class="btn-secondary hidden" id="btnCancelarEdicao">Cancelar edição</button>
+          </div>
+          <p id="mensagemSerie" class="form-msg"></p>
+        </form>
+      </div>
+
+      <!-- Semana -->
+      <div class="card week-section">
+        <div class="section-head">
+          <h3>📆 Semana de treino</h3>
+          <p>Sua rotina separada por dia da semana.</p>
+        </div>
+        <div class="grade-semana" id="gradeSemana"></div>
+      </div>
+
+      <!-- Histórico -->
+      <div class="card historico-card">
+        <div class="section-head">
+          <h3>📅 Histórico de treinos</h3>
+          <p>Treinos concluídos nos últimos dias.</p>
+        </div>
+        <div class="historico-lista" id="historicoLista">
+          <p class="historico-vazio">Nenhum treino concluído ainda. Finalize um treino para aparecer aqui!</p>
+        </div>
+      </div>
+
+      <!-- Controle de carga -->
+      <div class="card carga-card">
+        <div class="section-head">
+          <h3>🏋️ Controle de carga</h3>
+          <p>Registre o peso usado em cada exercício e acompanhe sua evolução.</p>
+        </div>
+        <form id="cargaForm" class="carga-form">
+          <div class="form-grid-4">
+            <div class="input-group">
+              <label>Treino (opcional)</label>
+              <select id="cargaExercicio"><option value="">Selecione...</option></select>
+            </div>
+            <div class="input-group">
+              <label>Exercício</label>
+              <input type="text" id="cargaExercicioTexto" placeholder="Ex: Supino reto">
+            </div>
+            <div class="input-group">
+              <label>Carga (kg)</label>
+              <input type="number" id="cargaPeso" placeholder="Ex: 60" min="0" step="0.5">
+            </div>
+            <div class="input-group">
+              <label>Repetições</label>
+              <input type="number" id="cargaReps" placeholder="Ex: 12" min="1">
+            </div>
+            <div class="input-group">
+              <label>Séries</label>
+              <input type="number" id="cargaSeries" placeholder="Ex: 4" min="1">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top:8px">Registrar carga</button>
+          <p id="mensagemCarga" class="form-msg"></p>
+        </form>
+        <div class="evolucao-lista" id="evolucaoLista" style="margin-top:20px"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const btnToggle = document.getElementById('btnMenuToggle');
+  const sidePanel = document.getElementById('sidePanel');
+  const overlay   = document.getElementById('sideOverlay');
+  if (btnToggle) {
+    btnToggle.addEventListener('click', () => {
+      sidePanel.classList.toggle('ativo');
+      overlay.classList.toggle('ativo');
+    });
+    overlay.addEventListener('click', () => {
+      sidePanel.classList.remove('ativo');
+      overlay.classList.remove('ativo');
+    });
+  }
+</script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

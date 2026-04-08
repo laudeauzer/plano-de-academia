@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Email - Gym Planner</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="login-page">
+    <div class="login-card">
+        <p class="login-eyebrow">Gym Planner</p>
+        <h1>Verificar email</h1>
+        <p class="login-subtitle">Digite o código que enviamos para seu email</p>
+
+        <form id="verificacaoForm" class="login-form">
+            <input type="email" id="emailVerificacao" placeholder="seu@email.com" required>
+            <input type="text" id="codigoVerificacao" placeholder="Código de verificação" required>
+            <button type="submit">Verificar conta</button>
+        </form>
+
+        <p id="mensagemVerificacao"></p>
+
+        <p class="login-link">
+            Voltar para
+            <a href="login.html">login</a>
+        </p>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

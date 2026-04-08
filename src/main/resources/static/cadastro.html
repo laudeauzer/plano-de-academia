@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Gym Planner</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="login-page">
+    <div class="login-card">
+        <p class="login-eyebrow">Gym Planner</p>
+        <h1>Crie sua conta</h1>
+        <p class="login-subtitle">Comece a organizar seus treinos agora</p>
+
+        <form id="cadastroForm" class="login-form">
+            <input type="text" id="nomeCadastro" placeholder="Seu nome completo" required>
+            <input type="email" id="emailCadastro" placeholder="seu@email.com" required>
+            <input type="password" id="senhaCadastro" placeholder="Crie uma senha" required>
+            <button type="submit">Criar conta</button>
+        </form>
+
+        <p id="mensagemCadastro"></p>
+
+        <p class="login-link">
+            Já tem conta?
+            <a href="login.html">Entrar</a>
+        </p>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
